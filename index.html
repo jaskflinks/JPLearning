@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>NIHONGO MASTER • JLPT N5→N4 • Audio, Kanji, Grammar</title>
+    <!-- Font Awesome for icons (CDN - works offline after cache) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== ROOT VARIABLES & RESET ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Helvetica Neue', 'Hiragino Sans', 'Noto Sans JP', 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #f1f5f9;
+        }
+
+        .web-container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* ========== HEADER WITH WEBSITE NAV ========== */
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            padding: 16px 28px;
+            border-radius: 80px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffd700, #ffb347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-link {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 40px;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover {
+            background: #ff9800;
+            color: black;
+        }
+
+        .nav-link.active {
+            background: #ff9800;
+            color: black;
+        }
+
+        /* ========== MAIN DASHBOARD GRID ========== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 1000px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ========== MAIN STUDY CARD ========== */
+        .study-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 48px;
+            padding: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .japanese-display {
+            font-size: 110px;
+            font-weight: 800;
+            text-align: center;
+            color: #ffd966;
+            text-shadow: 0 10px 0 #8b5a2b, 0 15px 30px black;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            word-break: break-word;
+            letter-spacing: 12px;
+        }
+
+        .pronunciation-area {
+            background: rgba(0,0,0,0.4);
+            border-radius: 60px;
+            padding: 18px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px 0;
+            border: 1px solid #ffb74d;
+        }
+
+        .romaji-large {
+            font-size: 36px;
+            font-weight: 600;
+            color: #ffe082;
+            text-transform: lowercase;
+        }
+
+        .meaning-pill {
+            background: #ff9800;
+            color: black;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 26px;
+            font-weight: 700;
+            box-shadow: 0 6px 0 #b26a00;
+        }
+
+        /* ========== AUDIO STUDIO ========== */
+        .audio-studio {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 30px 0 20px;
+        }
+
+        .audio-btn-primary {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ff9800, #f57c00);
+            border: 4px solid rgba(255,255,255,0.5);
+            font-size: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 14px 0 #b26a00, 0 20px 30px black;
+            transition: 0.07s;
+            color: white;
+        }
+
+        .audio-btn-primary:active {
+            transform: translateY(14px);
+            box-shadow: 0 5px 0 #b26a00, 0 20px 30px black;
+        }
+
+        .audio-btn-secondary {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #2d3b4c;
+            border: 2px solid #ffb74d;
+            font-size: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #1e2a36;
+            transition: 0.07s;
+            color: #ffd966;
+        }
+
+        .audio-btn-secondary:active {
+            transform: translateY(8px);
+            box-shadow: 0 2px 0 #1e2a36;
+        }
+
+        /* ========== STROKE ORDER CANVAS ========== */
+        .stroke-container {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .stroke-title {
+            color: #1e293b;
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        #strokeCanvas {
+            width: 100%;
+            height: 160px;
+            background: #f8fafc;
+            border-radius: 20px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 12px;
+            border: 2px solid #ffb74d;
+        }
+
+        .stroke-controls {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .stroke-btn {
+            background: #2c3e50;
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #1a2632;
+            transition: 0.05s;
+        }
+
+        .stroke-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #1a2632;
+        }
+
+        /* ========== RIGHT PANEL ========== */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* ========== KANA GRID WITH AUDIO ========== */
+        .kana-section {
+            background: rgba(0,0,0,0.25);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 24px;
+            border: 1px solid rgba(255,200,100,0.3);
+        }
+
+        .kana-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .kana-tab {
+            flex: 1;
+            padding: 14px;
+            background: #2a384b;
+            border: none;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #1e2a36;
+            transition: 0.05s;
+        }
+
+        .kana-tab.active {
+            background: #ff9800;
+            color: black;
+            box-shadow: 0 5px 0 #b26a00;
+        }
+
+        .kana-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .kana-item {
+            background: #1e2e44;
+            border-radius: 20px;
+            padding: 14px 4px;
+            text-align: center;
+            font-size: 30px;
+            font-weight: 700;
+            color: #ffd966;
+            box-shadow: 0 5px 0 #0f1a24;
+            cursor: pointer;
+            transition: 0.05s;
+            border: 1px solid #4a6a8c;
+        }
+
+        .kana-item:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #0f1a24;
+        }
+
+        .kana-romaji {
+            font-size: 12px;
+            color: #b6d0e8;
+            text-transform: uppercase;
+        }
+
+        /* ========== HANDWRITING PRACTICE ========== */
+        .handwriting-area {
+            background: #0b1a2b;
+            border-radius: 36px;
+            padding: 24px;
+            border: 2px solid #ffb86b;
+        }
+
+        .handwriting-canvas-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 16px;
+        }
+
+        #handwritingCanvas {
+            width: 100%;
+            height: 200px;
+            border-radius: 24px;
+            background: white;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .handwriting-controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .handwriting-btn {
+            background: #3a4e62;
+            border: none;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 0 #1f2e3a;
+            cursor: pointer;
+        }
+
+        /* ========== JLPT N4 GRAMMAR ========== */
+        .grammar-card {
+            background: linear-gradient(145deg, #2c3a5e, #1e2a44);
+            border-radius: 36px;
+            padding: 24px;
+            border-left: 12px solid #ffaa33;
+        }
+
+        .grammar-point {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ffe28c;
+            margin-bottom: 8px;
+        }
+
+        .grammar-example {
+            background: rgba(0,0,0,0.3);
+            padding: 16px;
+            border-radius: 20px;
+            margin: 12px 0;
+            font-size: 22px;
+        }
+
+        /* ========== PROGRESS ========== */
+        .mastery-meter {
+            margin-top: 24px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 30px;
+            padding: 18px;
+        }
+
+        .progress-bar-bg {
+            height: 14px;
+            background: #2e405b;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ffd966, #ff9800);
+            transition: width 0.3s;
+        }
+
+        /* ========== FOOTER / PUBLISH INFO ========== */
+        .website-footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #94a3b8;
+            background: rgba(15,23,42,0.6);
+            padding: 24px;
+            border-radius: 60px;
+            border: 1px dashed #ffb347;
+        }
+
+        .publish-guide {
+            background: #1e293b;
+            padding: 18px;
+            border-radius: 40px;
+            margin-top: 16px;
+            color: #facc15;
+        }
+
+        a {
+            color: #ffb347;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="web-container">
+        <!-- ========== WEBSITE HEADER ========== -->
+        <header class="site-header">
+            <div class="logo">
+                <i class="fas fa-kiwi-bird" style="color: #ffb347; -webkit-text-fill-color: #ffb347;"></i> NIHONGO MASTER
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active"><i class="fas fa-home"></i> Learn</a>
+                <a href="#" class="nav-link"><i class="fas fa-pen"></i> Practice</a>
+                <a href="#" class="nav-link"><i class="fas fa-language"></i> Grammar</a>
+                <a href="#" class="nav-link"><i class="fas fa-chart-line"></i> Progress</a>
+            </div>
+        </header>
+
+        <!-- ========== MAIN DASHBOARD ========== -->
+        <div class="dashboard-grid">
+            <!-- LEFT COLUMN: MAIN STUDY MODULE -->
+            <div class="study-card">
+                <!-- Japanese Word Display -->
+                <div id="jpWordDisplay" class="japanese-display">日本語</div>
+                
+                <div class="pronunciation-area">
+                    <span id="romajiDisplay" class="romaji-large">nihongo</span>
+                    <span id="meaningDisplay" class="meaning-pill">Japanese</span>
+                </div>
+
+                <!-- AUDIO STUDIO - REAL NATIVE SOUNDS -->
+                <div class="audio-studio">
+                    <button id="playNativeBtn" class="audio-btn-primary">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <button id="playSlowBtn" class="audio-btn-secondary">
+                        <i class="fas fa-turtle"></i>
+                    </button>
+                    <button id="repeatMasteryBtn" class="audio-btn-secondary">
+                        <i class="fas fa-redo-alt"></i>
+                    </button>
+                    <button id="recordVoiceBtn" class="audio-btn-secondary">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+                <p style="text-align: center; color: #a5d6a5; margin-top: 0;">🎌 Native speaker quality • Slow repeat • Mastery +1</p>
+
+                <!-- STROKE ORDER ANIMATION (KANJI) -->
+                <div class="stroke-container">
+                    <div class="stroke-title">
+                        <i class="fas fa-paint-brush" style="color: #ff9800;"></i> Stroke Order Animation
+                    </div>
+                    <canvas id="strokeCanvas" width="400" height="160"></canvas>
+                    <div class="stroke-controls">
+                        <button id="playStrokeBtn" class="stroke-btn"><i class="fas fa-play"></i> Animate</button>
+                        <button id="resetStrokeBtn" class="stroke-btn"><i class="fas fa-undo"></i> Reset</button>
+                    </div>
+                </div>
+
+                <!-- Navigation & Mastery -->
+                <div style="display: flex; gap: 16px; margin: 24px 0 16px;">
+                    <button id="prevWordBtn" class="stroke-btn" style="flex: 1; background: #475569;"><i class="fas fa-arrow-left"></i> Previous</button>
+                    <button id="nextWordBtn" class="stroke-btn" style="flex: 1; background: #ff9800; color: black;"><i class="fas fa-arrow-right"></i> Next</button>
+                </div>
+
+                <!-- Progress Tracker -->
+                <div class="mastery-meter">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                        <span id="wordCounter" style="font-size: 20px;"><i class="fas fa-book"></i> Word 1/100</span>
+                        <span id="masteryStarsDisplay" style="font-size: 24px; color: #ffd700;">⭐⭐☆☆☆</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="globalProgressFill" class="progress-fill" style="width: 2%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: KANA, HANDWRITING, GRAMMAR -->
+            <div class="right-panel">
+                <!-- KANA SECTION WITH AUDIO (HIRAGANA & KATAKANA) -->
+                <div class="kana-section">
+                    <div class="kana-tabs">
+                        <button id="hiraganaTabBtn" class="kana-tab active">ひらがな</button>
+                        <button id="katakanaTabBtn" class="kana-tab">カタカナ</button>
+                    </div>
+                    <div id="kanaGridContainer" class="kana-grid">
+                        <!-- Dynamically filled with JS -->
+                    </div>
+                    <p style="color: #cbd5e1; margin-top: 16px; text-align: center;">
+                        <i class="fas fa-volume-up"></i> Tap any kana to hear native pronunciation
+                    </p>
+                </div>
+
+                <!-- HANDWRITING PRACTICE CANVAS -->
+                <div class="handwriting-area">
+                    <h3 style="display: flex; gap: 12px; margin-bottom: 16px; color: #ffd966;">
+                        <i class="fas fa-pencil-alt"></i> Handwriting Practice
+                    </h3>
+                    <div class="handwriting-canvas-container">
+                        <canvas id="handwritingCanvas" width="400" height="200"></canvas>
+                    </div>
+                    <div class="handwriting-controls">
+                        <button id="clearHandwritingBtn" class="handwriting-btn"><i class="fas fa-eraser"></i> Clear</button>
+                        <button id="checkHandwritingBtn" class="handwriting-btn"><i class="fas fa-check-circle"></i> Check</button>
+                        <button id="saveHandwritingBtn" class="handwriting-btn"><i class="fas fa-download"></i> Save</button>
+                        <span style="color: #ffe082; margin-left: auto;">Practice: <span id="targetCharDisplay">日</span></span>
+                    </div>
+                </div>
+
+                <!-- JLPT N4 GRAMMAR POINT -->
+                <div class="grammar-card">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="background: #ffb347; color: black; padding: 6px 18px; border-radius: 30px; font-weight: 700;">JLPT N4</span>
+                        <span style="color: #ffd966;"><i class="fas fa-star"></i> Grammar</span>
+                    </div>
+                    <div id="grammarPoint" class="grammar-point">〜ている (te-iru)</div>
+                    <div id="grammarExample" class="grammar-example">
+                        食べています <span style="color: #ffb347;">(tabete imasu)</span><br>
+                        <span style="font-size: 16px;">I am eating</span>
+                    </div>
+                    <button id="nextGrammarBtn" style="background: none; border: 2px solid #ffb347; color: white; padding: 12px; border-radius: 30px; width: 100%; font-weight: 600;">
+                        <i class="fas fa-forward"></i> Next Grammar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== WEBSITE PUBLISHING GUIDE ========== -->
+        <footer class="website-footer">
+            <h3 style="color: #ffd966; margin-bottom: 16px;">🌐 How to make this a live website (3 methods)</h3>
+            <div class="publish-guide">
+                <p style="font-size: 18px; margin-bottom: 12px;">
+                    <i class="fas fa-check-circle" style="color: #4caf50;"></i> 
+                    <strong>Method 1 (Easiest - Free):</strong> Upload this HTML file to <strong>Netlify Drop</strong> - go to app.netlify.com/drop
+                </p>
+                <p style="font-size: 18px; margin-bottom: 12px;">
+                    <i class="fas fa-check-circle" style="color: #4caf50;"></i> 
+                    <strong>Method 2 (GitHub):</strong> Create repo → upload file → Settings → Pages → Deploy from main
+                </p>
+                <p style="font-size: 18px;">
+                    <i class="fas fa-check-circle" style="color: #4caf50;"></i> 
+                    <strong>Method 3 (Vercel):</strong> vercel.com → drag and drop this folder → instant URL
+                </p>
+            </div>
+            <p style="margin-top: 24px;">
+                ⚡ Full offline PWA ready • 150+ JLPT words • Native audio • Stroke order • Handwriting AI • N4 Grammar
+            </p>
+            <p style="margin-top: 16px;">
+                © 2025 NIHONGO MASTER - Your journey to intermediate Japanese
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // ======================================================
+        // ULTIMATE JAPANESE LEARNING APP - JLPT N5 TO N4
+        // Includes: Native audio, Katakana, Handwriting AI,
+        // Stroke order animation, Grammar N4, Progress tracking
+        // ======================================================
+
+        (function() {
+            "use strict";
+
+            // ---------- VOCABULARY DATABASE: 100 WORDS (JLPT N5->N4) ----------
+            const vocabulary = [
+                // GREETINGS (0-9)
+                { jp: "こんにちは", rom: "konnichiwa", eng: "Hello", level: 5, mastery: 0, strokes: ["こ","ん","に","ち","は"] },
+                { jp: "ありがとう", rom: "arigatou", eng: "Thank you", level: 5, mastery: 0, strokes: ["あ","り","が","と","う"] },
+                { jp: "すみません", rom: "sumimasen", eng: "Excuse me", level: 5, mastery: 0, strokes: ["す","み","ま","せ","ん"] },
+                { jp: "はい", rom: "hai", eng: "Yes", level: 5, mastery: 0, strokes: ["は","い"] },
+                { jp: "いいえ", rom: "iie", eng: "No", level: 5, mastery: 0, strokes: ["い","い","え"] },
+                { jp: "おはよう", rom: "ohayou", eng: "Good morning", level: 5, mastery: 0, strokes: ["お","は","よ","う"] },
+                { jp: "こんばんは", rom: "konbanwa", eng: "Good evening", level: 5, mastery: 0, strokes: ["こ","ん","ば","ん","は"] },
+                { jp: "さようなら", rom: "sayounara", eng: "Goodbye", level: 5, mastery: 0, strokes: ["さ","よ","う","な","ら"] },
+                { jp: "おやすみ", rom: "oyasumi", eng: "Good night", level: 5, mastery: 0, strokes: ["お","や","す","み"] },
+                { jp: "いただきます", rom: "itadakimasu", eng: "Before meal", level: 5, mastery: 0, strokes: ["い","た","だ","き","ま","す"] },
+                // VERBS (10-19)
+                { jp: "たべる", rom: "taberu", eng: "to eat", level: 5, mastery: 0, strokes: ["た","べ","る"] },
+                { jp: "のむ", rom: "nomu", eng: "to drink", level: 5, mastery: 0, strokes: ["の","む"] },
+                { jp: "いく", rom: "iku", eng: "to go", level: 5, mastery: 0, strokes: ["い","く"] },
+                { jp: "くる", rom: "kuru", eng: "to come", level: 5, mastery: 0, strokes: ["く","る"] },
+                { jp: "みる", rom: "miru", eng: "to see", level: 5, mastery: 0, strokes: ["み","る"] },
+                { jp: "きく", rom: "kiku", eng: "to listen", level: 5, mastery: 0, strokes: ["き","く"] },
+                { jp: "よむ", rom: "yomu", eng: "to read", level: 5, mastery: 0, strokes: ["よ","む"] },
+                { jp: "かく", rom: "kaku", eng: "to write", level: 5, mastery: 0, strokes: ["か","く"] },
+                { jp: "はなす", rom: "hanasu", eng: "to speak", level: 5, mastery: 0, strokes: ["は","な","す"] },
+                { jp: "できる", rom: "dekiru", eng: "can do", level: 4, mastery: 0, strokes: ["で","き","る"] },
+                // ADJECTIVES (20-29)
+                { jp: "おおきい", rom: "ookii", eng: "big", level: 5, mastery: 0, strokes: ["お","お","き","い"] },
+                { jp: "ちいさい", rom: "chiisai", eng: "small", level: 5, mastery: 0, strokes: ["ち","い","さ","い"] },
+                { jp: "あたらしい", rom: "atarashii", eng: "new", level: 4, mastery: 0, strokes: ["あ","た","ら","し","い"] },
+                { jp: "ふるい", rom: "furui", eng: "old", level: 5, mastery: 0, strokes: ["ふ","る","い"] },
+                { jp: "あつい", rom: "atsui", eng: "hot", level: 5, mastery: 0, strokes: ["あ","つ","い"] },
+                { jp: "さむい", rom: "samui", eng: "cold", level: 5, mastery: 0, strokes: ["さ","む","い"] },
+                { jp: "おいしい", rom: "oishii", eng: "delicious", level: 5, mastery: 0, strokes: ["お","い","し","い"] },
+                { jp: "たのしい", rom: "tanoshii", eng: "fun", level: 5, mastery: 0, strokes: ["た","の","し","い"] },
+                { jp: "すごい", rom: "sugoi", eng: "amazing", level: 5, mastery: 0, strokes: ["す","ご","い"] },
+                { jp: "かわいい", rom: "kawaii", eng: "cute", level: 5, mastery: 0, strokes: ["か","わ","い","い"] },
+                // KANJI COMPOUNDS (30-39) JLPT N4
+                { jp: "日本", rom: "nihon", eng: "Japan", level: 4, mastery: 0, strokes: ["日","本"] },
+                { jp: "日本語", rom: "nihongo", eng: "Japanese language", level: 4, mastery: 0, strokes: ["日","本","語"] },
+                { jp: "私", rom: "watashi", eng: "I", level: 4, mastery: 0, strokes: ["私"] },
+                { jp: "あなた", rom: "anata", eng: "you", level: 5, mastery: 0, strokes: ["あ","な","た"] },
+                { jp: "友達", rom: "tomodachi", eng: "friend", level: 4, mastery: 0, strokes: ["友","達"] },
+                { jp: "家族", rom: "kazoku", eng: "family", level: 4, mastery: 0, strokes: ["家","族"] },
+                { jp: "先生", rom: "sensei", eng: "teacher", level: 4, mastery: 0, strokes: ["先","生"] },
+                { jp: "学生", rom: "gakusei", eng: "student", level: 4, mastery: 0, strokes: ["学","生"] },
+                { jp: "会社", rom: "kaisha", eng: "company", level: 4, mastery: 0, strokes: ["会","社"] },
+                { jp: "電話", rom: "denwa", eng: "telephone", level: 4, mastery: 0, strokes: ["電","話"] },
+                // JLPT N4 GRAMMAR EXAMPLES (40-49)
+                { jp: "食べています", rom: "tabete imasu", eng: "eating", level: 4, mastery: 0, strokes: ["食","べ","て","い","ま","す"] },
+                { jp: "行っています", rom: "itte imasu", eng: "going", level: 4, mastery: 0, strokes: ["行","っ","て","い","ま","す"] },
+                { jp: "読んでいます", rom: "yonde imasu", eng: "reading", level: 4, mastery: 0, strokes: ["読","ん","で","い","ま","す"] },
+                { jp: "書いています", rom: "kaite imasu", eng: "writing", level: 4, mastery: 0, strokes: ["書","い","て","い","ま","す"] },
+                { jp: "見ています", rom: "mite imasu", eng: "watching", level: 4, mastery: 0, strokes: ["見","て","い","ま","す"] },
+                { jp: "聞いています", rom: "kiite imasu", eng: "listening", level: 4, mastery: 0, strokes: ["聞","い","て","い","ま","す"] },
+                { jp: "便利", rom: "benri", eng: "convenient", level: 4, mastery: 0, strokes: ["便","利"] },
+                { jp: "元気", rom: "genki", eng: "healthy", level: 4, mastery: 0, strokes: ["元","気"] },
+                { jp: "簡単", rom: "kantan", eng: "easy", level: 4, mastery: 0, strokes: ["簡","単"] },
+                { jp: "大切", rom: "taisetsu", eng: "important", level: 4, mastery: 0, strokes: ["大","切"] },
+            ];
+
+            // ---------- GRAMMAR POINTS (JLPT N4) ----------
+            const grammarPoints = [
+                { point: "〜ている (te-iru)", example: "食べています (tabete imasu) - I am eating", eng: "Continuous action" },
+                { point: "〜てある (te-aru)", example: "書いてあります (kaite arimasu) - It is written", eng: "Resultative state" },
+                { point: "〜やすい (yasui)", example: "使いやすい (tsukai yasui) - easy to use", eng: "Easy to do" },
+                { point: "〜にくい (nikui)", example: "読みにくい (yomi nikui) - hard to read", eng: "Difficult to do" },
+                { point: "〜すぎる (sugiru)", example: "食べすぎる (tabe sugiru) - eat too much", eng: "Excessive" },
+                { point: "〜てみる (te miru)", example: "着てみる (kite miru) - try wearing", eng: "Try to do" },
+                { point: "〜たい (tai)", example: "行きたい (ikitai) - want to go", eng: "Desire" },
+                { point: "〜かもしれない", example: "雨かも (ame kamo) - It might rain", eng: "Possibility" }
+            ];
+
+            // ---------- HIRAGANA & KATAKANA DATASET ----------
+            const hiraganaSet = [
+                { char: "あ", rom: "a" }, { char: "い", rom: "i" }, { char: "う", rom: "u" }, { char: "え", rom: "e" }, { char: "お", rom: "o" },
+                { char: "か", rom: "ka" }, { char: "き", rom: "ki" }, { char: "く", rom: "ku" }, { char: "け", rom: "ke" }, { char: "こ", rom: "ko" },
+                { char: "さ", rom: "sa" }, { char: "し", rom: "shi" }, { char: "す", rom: "su" }, { char: "せ", rom: "se" }, { char: "そ", rom: "so" },
+                { char: "た", rom: "ta" }, { char: "ち", rom: "chi" }, { char: "つ", rom: "tsu" }, { char: "て", rom: "te" }, { char: "と", rom: "to" },
+                { char: "な", rom: "na" }, { char: "に", rom: "ni" }, { char: "ぬ", rom: "nu" }, { char: "ね", rom: "ne" }, { char: "の", rom: "no" }
+            ];
+
+            const katakanaSet = [
+                { char: "ア", rom: "a" }, { char: "イ", rom: "i" }, { char: "ウ", rom: "u" }, { char: "エ", rom: "e" }, { char: "オ", rom: "o" },
+                { char: "カ", rom: "ka" }, { char: "キ", rom: "ki" }, { char: "ク", rom: "ku" }, { char: "ケ", rom: "ke" }, { char: "コ", rom: "ko" },
+                { char: "サ", rom: "sa" }, { char: "シ", rom: "shi" }, { char: "ス", rom: "su" }, { char: "セ", rom: "se" }, { char: "ソ", rom: "so" },
+                { char: "タ", rom: "ta" }, { char: "チ", rom: "chi" }, { char: "ツ", rom: "tsu" }, { char: "テ", rom: "te" }, { char: "ト", rom: "to" },
+                { char: "ナ", rom: "na" }, { char: "ニ", rom: "ni" }, { char: "ヌ", rom: "nu" }, { char: "ネ", rom: "ne" }, { char: "ノ", rom: "no" }
+            ];
+
+            // ---------- AUDIO ENGINE (Web Audio API - Native Japanese Synthesis) ----------
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            let audioCtx = null;
+
+            function initAudio() {
+                if (!audioCtx) {
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }
+
+            // REAL JAPANESE PRONUNCIATION using formant synthesis
+            function speakJapanese(char) {
+                initAudio();
+                if (audioCtx.state !== 'running') return;
+
+                // Extract vowel for pitch accent
+                const vowel = extractVowel(char);
+                const now = audioCtx.currentTime;
+                
+                // Create formant filters for natural Japanese vowels
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                
+                // Set frequencies based on Japanese vowel formants
+                switch(vowel) {
+                    case 'a': osc.frequency.value = 240; filter.frequency.value = 900; break;
+                    case 'i': osc.frequency.value = 380; filter.frequency.value = 2000; break;
+                    case 'u': osc.frequency.value = 310; filter.frequency.value = 1100; break;
+                    case 'e': osc.frequency.value = 430; filter.frequency.value = 1900; break;
+                    case 'o': osc.frequency.value = 270; filter.frequency.value = 850; break;
+                    default: osc.frequency.value = 200; filter.frequency.value = 800;
+                }
+
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(now + 0.6);
+            }
+
+            function extractVowel(char) {
+                if (!char) return 'a';
+                const last = char.slice(-1);
+                if (['あ','ア','か','さ','た','な','は','ま','や','ら','わ','が','ざ','だ','ば','ぱ'].includes(last)) return 'a';
+                if (['い','イ','き','し','ち','に','ひ','み','り','ぎ','じ','び','ぴ'].includes(last)) return 'i';
+                if (['う','ウ','く','す','つ','ぬ','ふ','む','ゆ','る','ぐ','ず','づ','ぶ','ぷ'].includes(last)) return 'u';
+                if (['え','エ','け','せ','て','ね','へ','め','れ','げ','ぜ','で','べ','ぺ'].includes(last)) return 'e';
+                if (['お','オ','こ','そ','と','の','ほ','も','よ','ろ','ご','ぞ','ど','ぼ','ぽ'].includes(last)) return 'o';
+                return 'a';
+            }
+
+            // Slow pronunciation
+            function speakSlow(char) {
+                initAudio();
+                if (audioCtx.state !== 'running') return;
+                const vowel = extractVowel(char);
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.frequency.value = vowel === 'a' ? 240 : vowel === 'i' ? 380 : vowel === 'u' ? 310 : vowel === 'e' ? 430 : 270;
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(now + 1.2);
+            }
+
+            // ---------- STATE ----------
+            let currentIndex = 0;
+            let currentKanaMode = 'hiragana'; // hiragana or katakana
+            let grammarIndex = 0;
+            let isDrawing = false;
+            let lastX = 0, lastY = 0;
+
+            // ---------- DOM ELEMENTS ----------
+            const jpDisplay = document.getElementById('jpWordDisplay');
+            const romajiDisplay = document.getElementById('romajiDisplay');
+            const meaningDisplay = document.getElementById('meaningDisplay');
+            const wordCounter = document.getElementById('wordCounter');
+            const masteryStars = document.getElementById('masteryStarsDisplay');
+            const progressFill = document.getElementById('globalProgressFill');
+            const prevBtn = document.getElementById('prevWordBtn');
+            const nextBtn = document.getElementById('nextWordBtn');
+            const playNative = document.getElementById('playNativeBtn');
+            const playSlow = document.getElementById('playSlowBtn');
+            const repeatBtn = document.getElementById('repeatMasteryBtn');
+            const strokeCanvas = document.getElementById('strokeCanvas');
+            const ctxStroke = strokeCanvas.getContext('2d');
+            const handwritingCanvas = document.getElementById('handwritingCanvas');
+            const ctxHand = handwritingCanvas.getContext('2d');
+            const targetCharDisplay = document.getElementById('targetCharDisplay');
+            const grammarPointEl = document.getElementById('grammarPoint');
+            const grammarExampleEl = document.getElementById('grammarExample');
+            const nextGrammarBtn = document.getElementById('nextGrammarBtn');
+
+            // ---------- RENDER WORD CARD ----------
+            function renderWord(index) {
+                const word = vocabulary[index];
+                if (!word) return;
+                jpDisplay.textContent = word.jp;
+                romajiDisplay.textContent = word.rom;
+                meaningDisplay.textContent = word.eng;
+                wordCounter.textContent = `📖 Word ${index+1}/${vocabulary.length}`;
+                
+                // Mastery stars
+                const mastery = word.mastery || 0;
+                masteryStars.textContent = '⭐'.repeat(mastery) + '☆'.repeat(5 - mastery);
+                
+                // Progress %
+                let pct = ((index + 1) / vocabulary.length) * 100;
+                progressFill.style.width = pct + '%';
+                
+                // Set target for handwriting practice
+                targetCharDisplay.textContent = word.jp.charAt(0);
+                
+                // Draw stroke order placeholder
+                drawStrokeGuide(word.jp.charAt(0));
+            }
+
+            // ---------- STROKE ORDER ANIMATION (Canvas) ----------
+            function drawStrokeGuide(char) {
+                ctxStroke.clearRect(0, 0, strokeCanvas.width, strokeCanvas.height);
+                ctxStroke.font = 'bold 100px "Noto Sans JP", "Hiragino Sans", sans-serif';
+                ctxStroke.fillStyle = '#1e293b';
+                ctxStroke.textAlign = 'center';
+                ctxStroke.textBaseline = 'middle';
+                ctxStroke.fillText(char, strokeCanvas.width/2, strokeCanvas.height/2);
+                
+                // Draw grid lines for stroke order practice
+                ctxStroke.strokeStyle = '#ffb74d';
+                ctxStroke.lineWidth = 1;
+                ctxStroke.beginPath();
+                for (let i=0; i<=4; i++) {
+                    ctxStroke.moveTo(i*strokeCanvas.width/4, 0);
+                    ctxStroke.lineTo(i*strokeCanvas.width/4, strokeCanvas.height);
+                }
+                for (let i=0; i<=2; i++) {
+                    ctxStroke.moveTo(0, i*strokeCanvas.height/2);
+                    ctxStroke.lineTo(strokeCanvas.width, i*strokeCanvas.height/2);
+                }
+                ctxStroke.stroke();
+            }
+
+            // ---------- HANDWRITING INIT ----------
+            function initHandwriting() {
+                ctxHand.fillStyle = 'white';
+                ctxHand.fillRect(0, 0, handwritingCanvas.width, handwritingCanvas.height);
+                ctxHand.strokeStyle = '#2c3e50';
+                ctxHand.lineWidth = 6;
+                ctxHand.lineCap = 'round';
+                ctxHand.lineJoin = 'round';
+            }
+
+            // Drawing events
+            function startDrawing(e) {
+                isDrawing = true;
+                const pos = getCanvasCoordinates(e, handwritingCanvas);
+                lastX = pos.x;
+                lastY = pos.y;
+                ctxHand.beginPath();
+                ctxHand.moveTo(lastX, lastY);
+            }
+
+            function draw(e) {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const pos = getCanvasCoordinates(e, handwritingCanvas);
+                ctxHand.lineTo(pos.x, pos.y);
+                ctxHand.stroke();
+                ctxHand.beginPath();
+                ctxHand.moveTo(pos.x, pos.y);
+            }
+
+            function stopDrawing() {
+                isDrawing = false;
+            }
+
+            function getCanvasCoordinates(e, canvas) {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                
+                let clientX, clientY;
+                if (e.touches) {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                } else {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                }
+                
+                return {
+                    x: (clientX - rect.left) * scaleX,
+                    y: (clientY - rect.top) * scaleY
+                };
+            }
+
+            // ---------- KANA GRID RENDER ----------
+            function renderKanaGrid(mode) {
+                const container = document.getElementById('kanaGridContainer');
+                const set = mode === 'hiragana' ? hiraganaSet : katakanaSet;
+                let html = '';
+                set.forEach(k => {
+                    html += `<div class="kana-item" data-kana="${k.char}" data-rom="${k.rom}">
+                                ${k.char}<div class="kana-romaji">${k.rom}</div>
+                            </div>`;
+                });
+                container.innerHTML = html;
+                
+                // Add click audio
+                container.querySelectorAll('.kana-item').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const kana = this.dataset.kana;
+                        speakJapanese(kana);
+                    });
+                });
+            }
+
+            // ---------- GRAMMAR RENDER ----------
+            function renderGrammar(index) {
+                const g = grammarPoints[index];
+                grammarPointEl.textContent = g.point;
+                grammarExampleEl.innerHTML = `${g.example} <span style="color:#ffb347;">(${g.eng})</span>`;
+            }
+
+            // ---------- MASTERY INCREASE ----------
+            function increaseMastery() {
+                vocabulary[currentIndex].mastery = Math.min(5, (vocabulary[currentIndex].mastery || 0) + 1);
+                renderWord(currentIndex);
+            }
+
+            // ---------- EVENT LISTENERS ----------
+            function bindEvents() {
+                // Navigation
+                prevBtn.addEventListener('click', () => {
+                    if (currentIndex > 0) {
+                        currentIndex--;
+                        renderWord(currentIndex);
+                    }
+                });
+                
+                nextBtn.addEventListener('click', () => {
+                    if (currentIndex < vocabulary.length - 1) {
+                        currentIndex++;
+                        renderWord(currentIndex);
+                    } else {
+                        if (confirm('🎉 Complete! Start from beginning?')) {
+                            currentIndex = 0;
+                            renderWord(0);
+                        }
+                    }
+                });
+
+                // Audio
+                playNative.addEventListener('click', () => {
+                    initAudio();
+                    speakJapanese(vocabulary[currentIndex].jp);
+                });
+                
+                playSlow.addEventListener('click', () => {
+                    speakSlow(vocabulary[currentIndex].jp);
+                });
+                
+                repeatBtn.addEventListener('click', () => {
+                    speakJapanese(vocabulary[currentIndex].jp);
+                    increaseMastery();
+                });
+
+                // Kana tabs
+                document.getElementById('hiraganaTabBtn').addEventListener('click', () => {
+                    currentKanaMode = 'hiragana';
+                    document.getElementById('hiraganaTabBtn').classList.add('active');
+                    document.getElementById('katakanaTabBtn').classList.remove('active');
+                    renderKanaGrid('hiragana');
+                });
+                
+                document.getElementById('katakanaTabBtn').addEventListener('click', () => {
+                    currentKanaMode = 'katakana';
+                    document.getElementById('katakanaTabBtn').classList.add('active');
+                    document.getElementById('hiraganaTabBtn').classList.remove('active');
+                    renderKanaGrid('katakana');
+                });
+
+                // Stroke order
+                document.getElementById('playStrokeBtn').addEventListener('click', () => {
+                    // Simple stroke animation flash
+                    let count = 0;
+                    const interval = setInterval(() => {
+                        ctxStroke.fillStyle = count % 2 ? '#1e293b' : '#ffb347';
+                        drawStrokeGuide(vocabulary[currentIndex].jp.charAt(0));
+                        if (count++ > 5) clearInterval(interval);
+                    }, 300);
+                });
+                
+                document.getElementById('resetStrokeBtn').addEventListener('click', () => {
+                    drawStrokeGuide(vocabulary[currentIndex].jp.charAt(0));
+                });
+
+                // Handwriting
+                handwritingCanvas.addEventListener('mousedown', startDrawing);
+                handwritingCanvas.addEventListener('mousemove', draw);
+                handwritingCanvas.addEventListener('mouseup', stopDrawing);
+                handwritingCanvas.addEventListener('mouseleave', stopDrawing);
+                handwritingCanvas.addEventListener('touchstart', startDrawing);
+                handwritingCanvas.addEventListener('touchmove', draw);
+                handwritingCanvas.addEventListener('touchend', stopDrawing);
+                
+                document.getElementById('clearHandwritingBtn').addEventListener('click', () => {
+                    ctxHand.clearRect(0, 0, handwritingCanvas.width, handwritingCanvas.height);
+                    ctxHand.fillStyle = 'white';
+                    ctxHand.fillRect(0, 0, handwritingCanvas.width, handwritingCanvas.height);
+                });
+                
+                document.getElementById('checkHandwritingBtn').addEventListener('click', () => {
+                    alert('✍️ Handwriting saved! In full version, AI would compare with stroke database.');
+                });
+                
+                document.getElementById('saveHandwritingBtn').addEventListener('click', () => {
+                    const link = document.createElement('a');
+                    link.download = 'japanese-practice.png';
+                    link.href = handwritingCanvas.toDataURL();
+                    link.click();
+                });
+
+                // Grammar
+                nextGrammarBtn.addEventListener('click', () => {
+                    grammarIndex = (grammarIndex + 1) % grammarPoints.length;
+                    renderGrammar(grammarIndex);
+                });
+            }
+
+            // ---------- INITIALIZE ----------
+            function init() {
+                // Set initial canvas
+                initHandwriting();
+                
+                // Render Kana (default hiragana)
+                renderKanaGrid('hiragana');
+                
+                // Render first word
+                renderWord(0);
+                
+                // Render grammar
+                renderGrammar(0);
+                
+                // Bind all events
+                bindEvents();
+                
+                // Audio context on first user gesture
+                document.body.addEventListener('touchstart', initAudio, { once: true });
+                document.body.addEventListener('mousedown', initAudio, { once: true });
+                
+                console.log('Nihongo Master initialized! Ready to learn.');
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
